@@ -8,6 +8,9 @@ import authRoutes from "./src/routes/auth.routes.js";
 import serviceRoutes from "./src/routes/service.routes.js";
 import bookingRoutes from "./src/routes/booking.routes.js";
 import paymentRoutes from "./src/routes/payment.routes.js";
+import adminRoutes from "./src/routes/admin.routes.js";
+import verifyToken from "./src/middlewares/verifyToken.js";
+import { getStats } from "./src/controllers/admin.controller.js";
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
@@ -20,6 +23,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/services", serviceRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/payments", paymentRoutes);
+app.use("/api/admin", adminRoutes);
+app.get("/api/stats", verifyToken, getStats);
 app.use(errorHandler);
 
 await connectDB();

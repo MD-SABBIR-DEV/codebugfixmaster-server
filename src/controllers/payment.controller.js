@@ -83,6 +83,7 @@ export async function paymentSuccess(req, res) {
   res.redirect(303, `${process.env.CLIENT_URL}/payment/success`);
 }
 
+
 export async function paymentFail(req, res) {
   await Payment.updateOne(
     { tranId: String(req.body.tran_id), status: "initiated" },
