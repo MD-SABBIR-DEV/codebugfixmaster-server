@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import connectDB from "./src/config/db.js";
 import errorHandler from "./src/middlewares/errorHandler.js";
 import authRoutes from "./src/routes/auth.routes.js";
+import serviceRoutes from "./src/routes/service.routes.js";
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
@@ -13,6 +14,7 @@ app.use(cookieParser());
 
 app.get("/api/health", (req, res) => res.json({ ok: true }));
 app.use("/api/auth", authRoutes);
+app.use("/api/services", serviceRoutes);
 app.use(errorHandler);
 
 await connectDB();
