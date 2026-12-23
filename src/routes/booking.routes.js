@@ -7,8 +7,8 @@ import {
   bookingSchema,
   statusSchema,
   prescriptionSchema,
+  editBookingSchema,
 } from "../validators/booking.schema.js";
-
 const router = Router();
 router.use(verifyToken);
 router.post(
@@ -31,4 +31,11 @@ router.patch(
   validate(prescriptionSchema),
   c.addPrescription,
 );
+router.patch(
+  "/:id",
+  verifyRole("student"),
+  validate(editBookingSchema),
+  c.editBooking,
+);
+router.delete("/:id", verifyRole("student"), c.deleteBooking);
 export default router;

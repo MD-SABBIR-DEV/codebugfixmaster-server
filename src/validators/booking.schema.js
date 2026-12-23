@@ -26,3 +26,7 @@ export const prescriptionSchema = z.object({
   fix: z.string().min(5),
   practice: z.string().min(5),
 });
+export const editBookingSchema = bookingSchema.pick({
+  problem: true,
+  tried: true,
+});

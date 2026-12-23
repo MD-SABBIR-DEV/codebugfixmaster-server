@@ -58,3 +58,13 @@ export const addPrescription = (req, res) =>
     { _id: req.params.id, mentor: req.user._id, status: "approved" },
     { status: "completed", prescription: req.body },
   );
+  export const editBooking = (req, res) =>
+  move(res, { _id: req.params.id, student: req.user._id, status: { $in: ["pending", "paid"] } }, req.body);
+
+export async function deleteBooking(req, res) {
+  const booking = await Booking.findOneAndDelete({
+    _id: req.params.id, student: req.user._id, status: "cancelled",
+  });
+  if (!booking) return res.status(409).json({ message: "Action not allowed" });
+  res.json({ ok: true });
+}
